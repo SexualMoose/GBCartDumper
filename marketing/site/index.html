@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GB Cart Dumper</title>
+<style>
+/* Layout mock of the /gbcartdumper page. The live page puts the drawn screens in a phone frame. */
+:root { --bg:#fff; --paper:#F4F6F8; --fg:#0B0E13; --muted:#55606E; --line:#DDE2E8; --accent:#0A7A6D; --band:#0F1712; --band-fg:#E6EAF2; --bit:#2FD3B5;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace; --sans: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:400 17px/1.55 var(--sans); }
+.wrap { max-width:1120px; margin-inline:auto; padding:72px 24px; display:grid; gap:36px; }
+a { color:var(--accent); }
+h1,h2,h3,p { margin:0; } h1 { font-size:clamp(2.4rem,6vw,4rem); font-weight:800; letter-spacing:-.03em; line-height:1.05; }
+h2 { font-size:clamp(1.6rem,3.2vw,2.3rem); font-weight:800; letter-spacing:-.03em; } h3 { font-size:1.05rem; }
+section { border-top:1px solid var(--line); }
+.label { font:600 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.split { display:grid; gap:40px; align-items:center; } @media (min-width:860px){ .split { grid-template-columns:1fr 1fr; } }
+.shot { width:100%; max-width:300px; height:auto; border-radius:18px; justify-self:center; box-shadow:0 18px 40px -18px rgba(11,14,19,.55); }
+.cols { display:grid; gap:24px; } @media (min-width:720px){ .cols { grid-template-columns:1fr 1fr; } }
+.tiles { display:grid; gap:16px; padding:0; list-style:none; } @media (min-width:720px){ .tiles { grid-template-columns:repeat(3,1fr); } }
+.tiles li { border:1px solid var(--line); padding:16px; border-radius:6px; background:var(--paper); }
+.flow { display:flex; flex-wrap:wrap; gap:12px; align-items:center; font:600 13px var(--mono); color:var(--muted); }
+.flow b { border:1px solid var(--line); border-radius:6px; padding:8px 12px; background:var(--paper); color:var(--fg); }
+.band { background:var(--band); color:var(--band-fg); } .band a { color:#2FD3B5; }
+.bits span { display:inline-block; width:14px; height:14px; border-radius:3px; margin-right:8px; background:var(--bit); }
+.bits span:nth-child(even) { background:none; border:2px solid var(--accent); }
+small { color:var(--muted); }
+.band small { color:#9AA4B2; }
+</style>
+</head>
+<body>
+<section><div class="wrap split">
+  <div style="display:grid;gap:20px">
+    <p class="label">GB Cart Dumper for Android</p>
+    <h1>Back up cartridges from your phone.</h1>
+    <p>GB Cart Dumper backs up cartridges you own. Plug a flasher into your phone's USB-C port, put a Game Boy or Game Boy Color cartridge in it, and the app saves the cartridge's ROM as a file in a folder you choose. No PC and no account. It only reads: it never touches save data, never flashes and never erases.</p>
+    <p><b>Download: coming soon.</b></p>
+    <p>Free. Android 10 or later.</p>
+    <small>Works with the jrodrigo GB Cart Flasher rev.c. Not affiliated with Nintendo. Game Boy and Game Boy Color are trademarks of Nintendo.</small>
+    <p class="bits"><span></span><span></span><span></span><span></span><span></span><span></span></p>
+  </div>
+  <img class="shot" src="../assets/web-gbcartdumper-3-scan-result.jpg" alt="A scanned cartridge called SAMPLE CART: its .gb file type, ROM only controller, 32 KiB size and header OK, with Dump ROM ready" width="360" height="800">
+</div></section>
+<section id="how-it-works"><div class="wrap split">
+  <img class="shot" src="../assets/web-gbcartdumper-2-auto-detect.jpg" alt="After auto-detect: a teal tick and &quot;Detected, 375000 baud, ROM only&quot;, the folder chosen and a log of the sweep" width="360" height="800">
+  <div style="display:grid;gap:16px"><p class="label">01 / How it works</p><h2>Plug in, scan, dump</h2>
+    <ol><li><b>Plug in and choose a folder.</b> Connect the flasher, with the cartridge in it, to your phone's USB-C port, or through an OTG adapter, and allow USB access when Android asks. Tap Choose and pick where the files should go.</li>
+    <li><b>Detect, then scan.</b> The first time, tap Auto-detect baud + MBC (memory bank controller). It tries the flasher's speeds and the common controllers until the cartridge's header reads back intact, and remembers the answer for that flasher. Then tap Scan cart to see the title, controller and size.</li>
+    <li><b>Dump the ROM.</b> Tap Dump ROM. A progress bar counts through the cartridge, then the file lands in your folder, named after the cartridge's title and the date and time, ending in .gb or .gbc.</li></ol></div>
+</div></section>
+<section id="compare"><div class="wrap"><p class="label">02 / Cartridge to file</p><h2>From a cartridge to a file</h2>
+  <div class="cols"><div><h3>In the cartridge</h3><p>The ROM is read one 16 KiB (kibibyte) bank at a time, in small packets. The app checks each packet and asks for it again if one arrives damaged.</p></div>
+  <div><h3>On your phone</h3><p>One file, named after the title and the time. The app adds up the ROM and compares the total with the checksum in the cartridge's header. If they differ it says so in the log, and it still saves the file.</p></div></div>
+  <p class="flow"><b>Cartridge</b> &rarr; <b>The flasher</b> &rarr; <b>Your phone</b> <span>One bank at a time</span> <span>Checked, then saved</span></p></div></section>
+<section id="on-purpose"><div class="wrap"><p class="label">03 / What it does</p><h2>What it does, and what it won't</h2>
+  <ul class="tiles">
+  <li><h3>ROM only</h3><p>It reads the cartridge's ROM and nothing else. It doesn't read or write save data, it doesn't flash and it doesn't erase.</p></li>
+  <li><h3>Finds the right settings</h3><p>Auto-detect tries the flasher's speeds and the common memory controllers until the header reads back intact, and remembers the answer for that flasher. You can also pick the speed and controller yourself.</p></li>
+  <li><h3>A header you can read first</h3><p>Scan cart shows the title, the controller, the ROM size, any save RAM size and whether the header checks out, before you dump anything.</p></li>
+  <li><h3>It checks the dump</h3><p>After a dump the app adds up the ROM and compares it with the checksum in the header. A mismatch shows up as a warning in the log, and the file is saved either way.</p></li>
+  <li><h3>Warns about duplicates</h3><p>If the folder already holds a dump with the same title, it tells you whether the contents are identical, then lets you save a new copy, overwrite the old one or cancel.</p></li>
+  <li><h3>Plain file names</h3><p>The cartridge's title, then the date and time, ending in .gb or .gbc. A new dump gets its own name, so an old one isn't replaced unless you say so.</p></li>
+  <li><h3>A log you can copy</h3><p>The last 200 lines of what the app did, with buttons to copy or clear them. Handy when something goes wrong.</p></li></ul></div></section>
+<section id="privacy" class="band"><div class="wrap"><p class="label">04 / Privacy</p><h2>What it can see</h2>
+  <p>GB Cart Dumper talks to the flasher over USB and nothing else. It asks for no permissions and has no internet access, so nothing it reads can leave your phone. Android asks you to allow USB access for the flasher, and you choose the folder yourself: dumps are saved there and nowhere else. It remembers the speed and controller for each flasher you've used, in its own private storage. No account, no ads, no analytics.</p>
+  <p><a href="#">Read the full privacy note &rarr;</a></p>
+  <small>It has no internet permission. Tips happen on this website, never in the app.</small></div></section>
+<section id="tip-jar"><div class="wrap"><p class="label">05 / Tip jar</p><h2>Free, with a tip jar</h2>
+  <p>GB Cart Dumper is free, with no ads and no tracking. If it saved you a trip to a PC, a small tip helps me keep it going.</p><p><b>Tips: coming soon.</b> The tip jar opens with the public download, with $3, $5 and $10 tips or any amount you like.</p></div></section>
+<section id="questions"><div class="wrap"><p class="label">06 / Questions</p><h2>Questions</h2>
+  <div class="cols"><ul><li>Which flasher works?</li><li>Which phones work?</li><li>Which cartridges work?</li><li>Which ones won't dump right?</li><li>Can it back up save data?</li></ul>
+  <ul><li>What does the checksum warning mean?</li><li>Why do I pick the folder every time?</li><li>What is auto-detect doing?</li><li>Do I need an account or internet?</li><li>Is it really free?</li></ul></div>
+  <p><small>Ten questions and answers: see COPY.md.</small></p></div></section>
+<section id="help"><div class="wrap"><p class="label">07 / Help</p><h2>Help</h2>
+  <p><a href="#">GB Cart Dumper help</a> has the fixes for the usual problems. <a href="#">Privacy</a>. Write to me: support+gbcartdumper@justusefulapps.com</p>
+  <small>GB Cart Dumper is an independent app, not affiliated with or endorsed by the flasher's author. Not affiliated with Nintendo. Game Boy and Game Boy Color are trademarks of Nintendo. FTDI is a trademark of Future Technology Devices International Ltd. Android is a trademark of Google LLC. (c) 2026 Just Useful Apps LLC. Free to use. All rights reserved.</small></div></section>
+</body>
+</html>
