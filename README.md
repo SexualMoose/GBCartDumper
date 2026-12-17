@@ -6,8 +6,8 @@ using the **jrodrigo GB Cart Flasher rev.c** plugged straight into the phone's U
 Requires Android 10+ (minSdk 29) on a device with USB host (OTG) support, and the flasher's
 FTDI FT232R chip (VID `0x0403` / PID `0x6001`).
 
-**Status:** working (v1.0.3, versionCode 4); 1.0.3 adds FleetReporter crash, freeze and error reports, the
-first code change since mid-2026. ROM dumping only, with no save-RAM read/write or flashing. Full details are
+**Status:** working (v1.0.5, versionCode 6). Since 1.0.3 it also carries FleetReporter crash, freeze and error
+reports (see below). ROM dumping only, with no save-RAM read/write or flashing. Full details are
 in [PROJECT-DOCUMENTATION.md](PROJECT-DOCUMENTATION.md).
 
 ## How it talks to the flasher
@@ -68,7 +68,7 @@ nothing else changes. Spec: FleetGuardian `docs/fleet-reporter/README.md`.
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by default. See
+Free to use. All rights reserved. See [LICENSE.md](LICENSE.md). For third-party and trademark notes see
 [PROJECT-DOCUMENTATION.md](PROJECT-DOCUMENTATION.md#third-party--licensing) and
 [THIRD-PARTY.md](THIRD-PARTY.md) for third-party and trademark notes. "Game Boy" is a trademark of
 Nintendo; this project is not affiliated with Nintendo.

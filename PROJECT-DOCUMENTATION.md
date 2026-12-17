@@ -2,7 +2,7 @@
 
 Android app that dumps Game Boy / Game Boy Color cartridge ROMs to `.gb` / `.gbc` files by driving a jrodrigo "GB Cart Flasher rev.c" plugged into the phone over USB-C OTG.
 
-_Last audited: 2026-10-10 against main @ 3c18006; updated 2026-10-19 for **1.0.3 (versionCode 4)**, FleetReporter (branch `fleet-reporter`)._
+_Last audited: 2026-10-10 against main @ 3c18006; updated 2026-10-19 for **1.0.3 (versionCode 4)**, FleetReporter (branch `fleet-reporter`); version, licence, tag and workflow lines corrected 2026-12-17 for **1.0.5 (versionCode 6)**._
 
 ## Overview / Purpose
 
@@ -16,7 +16,7 @@ Not implemented: save-RAM (SRAM) read/write, flash writing, and erase. The proto
 ## Status
 
 **Working.** Per the commit history, the protocol and UI were developed and tested on-device; this audit did not re-test on hardware. 1.0.3 (versionCode 4, 2026-10-19) adds FleetReporter (see Crash and error reports); before that, no code had changed since mid-2026. Evidence:
-- 17 commits on `main` (origin/main == HEAD `3c18006`). There are no other branches and no tags.
+- As of 1.0.5 (2026-10-25) `main` carries the release commits and the tags `v1.0.3-vc4`, `v1.0.4-vc5` and `v1.0.5-vc6`. (The 2026-10-10 audit saw 17 commits, HEAD `3c18006`, no other branches and no tags.)
 - Development: 14 commits on 2026-04-21 (initial commit through "Default baud 375000"). Their messages describe on-device fixes for MASKROM carts, the baud sweep, FT232 buffer sizing and firmware-wedge recovery.
 - 2026-06-04 `71ee554`: new launcher icon, version 1.0.1 (vc2). 2026-06-25 `5d7f9a9`: migration to the fleet release key and a version bump to **1.0.2 (versionCode 3)**. 2026-06-27 `3c18006`: generated documentation.
 - There are no automated tests and no CI.
@@ -26,7 +26,7 @@ Not implemented: save-RAM (SRAM) read/write, flash writing, and erase. The proto
 - Languages: Kotlin (app), Python 3.8+ (development probe tools only; they call `bytes.hex(sep)`, added in 3.8).
 - Build tooling: Android Gradle Plugin 8.7.3, Gradle 8.11.1 (wrapper), Kotlin 2.1.0 (with the Kotlin Compose compiler plugin 2.1.0). JDK 17 (`sourceCompatibility`/`targetCompatibility`/`jvmTarget` = 17).
 - Android SDK: compileSdk 35 / targetSdk 35, minSdk 29 (Android 10+).
-- App identity: `applicationId` / `namespace` = `com.tyler.gbcartdumper`, versionName `1.0.3`, versionCode `4`.
+- App identity: `applicationId` / `namespace` = `com.tyler.gbcartdumper`, versionName `1.0.5`, versionCode `6`.
 - IDE: Android Studio Ladybug or newer (needed for AGP 8.7). You can also build from the command line with an Android SDK 35 install.
 - Hardware: an Android device with USB host (OTG) support (`android.hardware.usb.host` is declared `required="true"`). You also need a jrodrigo GB Cart Flasher rev.c (FTDI FT232R, USB VID 0x0403 / PID 0x6001) and a GB/GBC cartridge.
 - Accounts/keys: none are needed to build a debug APK. There is no signing config in this repo; release signing happens outside it (see Build & Run).
@@ -155,7 +155,7 @@ PC tools (`tools/`): `probe_pc.py`, `probe_pc_rrom.py`, `sweep_pc.py` — standa
 
 ## Testing
 
-- No automated tests: there is no `app/src/test` or `app/src/androidTest`, no test dependencies and no CI workflow (`.github/` is absent).
+- No automated tests: there is no `app/src/test` or `app/src/androidTest`, no test dependencies. The one workflow, `.github/workflows/android-ci.yml`, runs only when started by hand (`workflow_dispatch`).
 - Testing is manual, with the hardware in the loop. The Nintendo-logo comparison in `CartHeader.hasValidNintendoLogo` acts as a self-check that the baud and MBC are right and the bytes are real cart data. After a dump, the global checksum check flags likely-corrupted dumps in the log (a warning only; the file is still saved).
 - The `tools/*.py` probe scripts are manual protocol-validation harnesses for a PC with the flasher attached.
 
@@ -178,7 +178,7 @@ PC tools (`tools/`): `probe_pc.py`, `probe_pc_rrom.py`, `sweep_pc.py` — standa
 
 ## Third-party & Licensing
 
-- **License: none chosen yet.** There is no LICENSE file, so all rights are reserved by default even though the repository is public. The owner needs to choose a license if redistribution is intended.
+- **License: free to use, all rights reserved** (`LICENSE.md`, since 2026-12-17; it replaced an earlier PolyForm Strict file). The repository is public so the source can be read; that grants no right to copy, sell or republish it.
 - All dependencies are permissive (Apache-2.0 / MIT / BSD-3-Clause). No GPL/LGPL/AGPL/MPL library is declared. The build excludes `/META-INF/{AL2.0,LGPL2.1}` resources from the APK; this is the standard Android Studio Compose template exclusion, and which dependency ships those files is unverified.
 - Bundled third-party files: the Gradle Wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar`, Apache-2.0). No upstream source trees are vendored. See `THIRD-PARTY.md`.
 - Protocol re-implementation: the Kotlin and Python code re-implement the rev.c wire protocol. Code comments say the constant values come from the original firmware / gbcflsh `const.h`. No upstream source files are in the repo. The upstream projects' licenses are unverified.
