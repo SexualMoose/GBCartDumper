@@ -50,7 +50,7 @@ anchor in brackets (it becomes the margin label and a rail stop).
 | 4 | What it can see (`privacy`) | Darkest band: H2, paragraph cols 2-18, link "Read the full privacy note" to `/gbcartdumper-privacy`, facts block `gbcartdumper-facts.html` (App facts card from COPY.md) |
 | 5 | Tip jar (`tip-jar`) | H2, paragraph and "Tips: coming soon." left; tip card block `gbcartdumper-tip.html` right |
 | 6 | Questions (`questions`) | H2 plus the ten H3 and paragraph pairs in two columns (they number themselves Q01 on) |
-| 7 | Help (`help`) | Links to `/gbcartdumper-support` and `/gbcartdumper-privacy`, the support address, the trademark line from COPY.md |
+| 7 | Support (`support`) | Links to `/gbcartdumper-support` and `/gbcartdumper-privacy`, the support address, the trademark line from COPY.md |
 
 **Images:** the page uses the drawn phone screens in a phone frame (300 by about 667 px), web copies
 `assets/web-gbcartdumper-*.jpg` (720 by 1600, under 150 KB each). The only upload besides them is the
@@ -70,7 +70,7 @@ on the Core plan and the app has a public download. Not before. Fill `{{GBCARTDU
 
 | Slug | Title | Content |
 |---|---|---|
-| `/gbcartdumper-support` | GB Cart Dumper help | Support text from COPY.md, address `support+gbcartdumper@justusefulapps.com` as text, the fix demo (described in COPY.md) beside the text |
+| `/gbcartdumper-support` | GB Cart Dumper support | Support text from COPY.md, address `support+gbcartdumper@justusefulapps.com` as text, the fix demo (described in COPY.md) beside the text |
 | `/gbcartdumper-privacy` | GB Cart Dumper privacy | Privacy text cols 2-16, the "At a glance" card from COPY.md cols 18-26 |
 
 Both duplicated from the newest phone-app subpages, not in navigation; each ends with "Back to GB Cart
@@ -83,7 +83,7 @@ listed first (newest first), `data-p="android"`, Android dot `on`, iPhone, PC, M
 hidden line "Works on Android.", name GB Cart Dumper, one line from COPY.md, price "Free", link
 `/gbcartdumper`, icon the uploaded `gbcartdumper-icon-256.png` with `view-transition-name: gb-icon`. The
 same one line goes in the `/support` row: `<p><a href="/gbcartdumper-support">GB Cart Dumper
-help</a><br>Android app. <one line></p>`.
+support</a><br>Android app. <one line></p>`.
 
 ## Store metadata
 

@@ -213,9 +213,9 @@ you dump leaves your phone.
 **Is it really free?**
 Yes. It's free to use, with all rights reserved. Tips are optional and unlock nothing.
 
-### Help links (anchor `help`)
+### Support links (anchor `support`)
 
-- "GB Cart Dumper help has the fixes for the usual problems." → `/gbcartdumper-support`
+- "GB Cart Dumper support has the fixes for the usual problems." → `/gbcartdumper-support`
 - Privacy → `/gbcartdumper-privacy`
 - Write to me → support+gbcartdumper@justusefulapps.com
 - Small print: GB Cart Dumper is an independent app, not affiliated with or endorsed by the flasher's
@@ -229,7 +229,7 @@ Yes. It's free to use, with all rights reserved. Tips are optional and unlock no
 - **Description (160 or fewer):** GB Cart Dumper is a free Android app that backs up Game Boy and Game
   Boy Color cartridge ROMs through a jrodrigo GB Cart Flasher rev.c. No PC, no account.
 - **Slug:** `/gbcartdumper` · subpages `/gbcartdumper-support`, `/gbcartdumper-privacy`
-- **Help page:** title "GB Cart Dumper help"; description "Fixes for common GB Cart Dumper problems: no
+- **Support page:** title "GB Cart Dumper support"; description "Fixes for common GB Cart Dumper problems: no
   flasher found, USB access, auto-detect failing, a greyed-out Dump ROM button and checksum warnings."
 - **Privacy page:** title "GB Cart Dumper privacy"; description "GB Cart Dumper collects nothing and has
   no internet permission. What it reads, what it keeps, and how tips are handled."
@@ -296,9 +296,9 @@ you choose; it also checks that folder for earlier dumps of the same title · Sa
 flasher's speed and controller · Backup: Off · Tips: Handled by Stripe on its own page; card details
 never seen · Cookies: This website only. See the site's Privacy page.
 
-## Support page (`/gbcartdumper-support`, titled "GB Cart Dumper help")
+## Support page (`/gbcartdumper-support`, titled "GB Cart Dumper support")
 
-**Help** (first paragraph, then each fix under its own H3)
+**Support** (first paragraph, then each fix under its own H3)
 
 If GB Cart Dumper can't see your flasher, plug it straight into your phone's USB-C port, or through an
 OTG adapter, and tap Rescan. Put the cartridge in the flasher before you scan. If you use a hub, try
@@ -358,7 +358,7 @@ flasher's speed setting and the log, copied with the copy button on the Log card
 
 Back to GB Cart Dumper (link to `/gbcartdumper`)
 
-**Fix demo beside the text** (help page, drawn): the device card says Flasher attached with a red
+**Fix demo beside the text** (support page, drawn): the device card says Flasher attached with a red
 "Auto-detect failed" line; the cartridge is reseated and the flasher replugged; Re-run auto-detect is
 tapped and the line turns teal with the speed and controller it found. Caption steps: 1 Reseat the
 cartridge · 2 Unplug and replug the flasher · 3 Run auto-detect again.
